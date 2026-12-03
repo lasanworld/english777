@@ -2216,3 +2216,28 @@
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       };
+
+    confirmBtn.onclick = () => {
+        cleanup();
+        if (onConfirm) onConfirm();
+      };
+      cancelBtn.onclick = cleanup;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // =========================================================================
+    // 15. KHỞI CHẠY ỨNG DỤNG KHI TẢI TRANG
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('input-learn-date').value = getTodayStr();
+      loadDataFromStorage();
+      initSpeechRecognition();
+      updateGlobalCountersAndUI();
+      switchMainTab('input');
+      switchWritingMode('translate');
+    });
+  </script>
+</body>
+</html>
